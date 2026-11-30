@@ -3,7 +3,7 @@ from save import Save
 from paths import SAVE_DIRECTORY
 
 class Culprit:
-    def set_culprit_details(name, hair_color, height_type, blood_type, eye_color, ethnicity, skin_color, fingerprint_id, footprint_dimensions, location_before_crime, location_during_crime, location_after_crime, top_clothing, bottom_clothing, top_color, bottom_color, relationships_between_suspects, save = True):
+    def set_culprit_details(name, hair_color, height_type, blood_type, eye_color, ethnicity, skin_color, status, motive, fingerprint_id, footprint_dimensions, location_before_crime, location_during_crime, location_after_crime, top_clothing, bottom_clothing, top_color, bottom_color, relationships_between_suspects, save = True):
         culprit_details = {
             'name': name,
             'hair color': hair_color,
@@ -12,6 +12,8 @@ class Culprit:
             'eye color': eye_color,
             'ethnicity': ethnicity,
             'skin color': skin_color,
+            'motive': motive,
+            'status': status,
             'fingerprint ID': fingerprint_id,
             'footprint dimensions': footprint_dimensions,
             'location before crime': location_before_crime,
@@ -111,6 +113,30 @@ class Culprit:
         culprit_skin_color = suspects_skin_colors[culprit_index]
         
         return culprit_skin_color
+
+    def get_culprit_motive(culprit_index):
+        # opens the suspect info save file to use the culprit index and retrieve each of the culprit info
+        with open(SAVE_DIRECTORY / 'suspects info.json', 'r') as json_file:
+            suspects_info = json.load(json_file)
+
+        # retrieves relevant information from relevant lists from the suspects info save file
+        suspects_motives = suspects_info['suspect motives']
+
+        culprit_motive = suspects_motives[culprit_index]
+
+        return culprit_motive
+
+    def get_culprit_status(culprit_index):
+        # opens the suspect info save file to use the culprit index and retrieve each of the culprit info
+        with open(SAVE_DIRECTORY / 'suspects info.json', 'r') as json_file:
+            suspects_info = json.load(json_file)
+    
+        # retrieves relevant information from relevant lists from the suspects info save file
+        suspects_statuses = suspects_info['suspect status']
+    
+        culprit_status = suspects_statuses[culprit_index]
+    
+        return culprit_status
     
     def get_culprit_fingerprint_id(culprit_index):
         # opens the suspect info save file to use the culprit index and retrieve each of the culprit info
@@ -229,6 +255,8 @@ class Culprit:
         pulled_culprit_eye_color = Culprit.get_culprit_eye_color(culprit_index)
         pulled_culprit_ethnicity = Culprit.get_culprit_ethnicity(culprit_index)
         pulled_culprit_skin_color = Culprit.get_culprit_skin_color(culprit_index)
+        pulled_culprit_status = Culprit.get_culprit_status(culprit_index)
+        pulled_culprit_motive = Culprit.get_culprit_motive(culprit_index)
         pulled_culprit_fingerprint_id = Culprit.get_culprit_fingerprint_id(culprit_index)
         pulled_culprit_footprint_dimensions = Culprit.get_culprit_footprint_dimensions(culprit_index)
         pulled_culprit_location_before_crime = Culprit.get_location_before_crime(culprit_index)
@@ -240,4 +268,4 @@ class Culprit:
         pulled_culprit_bottom_color = Culprit.get_culprit_bottom_color(culprit_index)
         pulled_culprit_relationships = Culprit.get_culprit_relationships_between_suspects(culprit_index)
         
-        Culprit.set_culprit_details(pulled_culprit_name, pulled_culprit_hair_color, pulled_culprit_height_type, pulled_culprit_blood_type, pulled_culprit_eye_color, pulled_culprit_ethnicity, pulled_culprit_skin_color, pulled_culprit_fingerprint_id, pulled_culprit_footprint_dimensions, pulled_culprit_location_before_crime, pulled_culprit_location_during_crime, pulled_culprit_location_after_crime, pulled_culprit_top, pulled_culprit_bottom, pulled_culprit_top_color, pulled_culprit_bottom_color, pulled_culprit_relationships)
+        Culprit.set_culprit_details(pulled_culprit_name, pulled_culprit_hair_color, pulled_culprit_height_type, pulled_culprit_blood_type, pulled_culprit_eye_color, pulled_culprit_ethnicity, pulled_culprit_skin_color, pulled_culprit_status, pulled_culprit_motive, pulled_culprit_fingerprint_id, pulled_culprit_footprint_dimensions, pulled_culprit_location_before_crime, pulled_culprit_location_during_crime, pulled_culprit_location_after_crime, pulled_culprit_top, pulled_culprit_bottom, pulled_culprit_top_color, pulled_culprit_bottom_color, pulled_culprit_relationships)
