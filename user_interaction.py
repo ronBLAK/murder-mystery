@@ -316,12 +316,12 @@ class SolveSubmitUI:
             6: murder_motive_evidence
         }
 
-        selected_evidences = [] # initialises a list to hold the actual evidences selected, corresponding to the numbers selected by the user
+        selected_evidences = {} # initialises a dict to hold the actual evidences selected, corresponding to the numbers selected by the user - the evidence is mapped to its key in the save file
         
         # this for loop goes through the list of selected evidences, and appends the actual evidence to the list of selected evidences
         for i in selected_evidences_int:
             if i in variable_command_mapping_dict:
-                selected_evidences.append(variable_command_mapping_dict[i]) # appends the actual evidence to the list of selected evidences
+                selected_evidences.update({evidence_command_mapping_dict[i]: variable_command_mapping_dict[i]}) # appends the actual evidence/key pair to the dictionary of selected evidences
 
 
         # ------ANY LIES SPOTTED------
