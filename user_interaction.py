@@ -180,7 +180,7 @@ class SolveSubmitUI:
             # this if block handles the number of evidence setting - WOULD NEED TO CHANGE THIS BLOCK IF MORE CLUES THAT CANT BE USED AS EVIDENCE ARE ADDED
             # the intended motive evidence number is 2, bringing the ideal oppurtunity evidence to 3 and motive evidence count to 2, bringing the final max count to 5 - i would need to change the cap to 5, if i add another motive evidence that can be used
             if len(clues) < 4:
-                if ClueStates.NOTES.value in clues:
+                if NoteStates.NOTES_NAME.value in clues or NoteStates.NOTES_NAME_ALGEBRA.value in clues or NoteStates.NOTES_NAME_FLIPPED.value in clues or NoteStates.NOTES_NAME_JUMBLED.value in clues or NoteStates.NOTES_NAME_OFFSET.value in clues:
                     num_possible_evidences = len(clues) - 1 # it is -1 because notes is not considered an evidence - it is there so that the user can can attempt to find the culprit at the start, and get a nice headstart
                 else:
                     num_possible_evidences = len(clues)
@@ -201,9 +201,31 @@ class SolveSubmitUI:
             if all(choice.isdigit() and 1 <= int(choice) <= 6 for choice in selected_evidences_int_v1):
                 selected_evidences_int = [int(item) for item in selected_evidences_int_v1] # converts the list of strings to a list of integers
             else:
-                print('invalid input. try again and enter only numbers between 1 and 7, separated by commas.')
+                print('invalid input. try again and enter only numbers between 1 and 6, separated by commas.')
                 print('')
                 continue # if the user input is invalid, the loop continues to ask for input again
+
+            # this checks that all commands are for different evidences
+            for i in selected_evidences_int:
+                if selected_evidences_int.count(i) == 1:
+                    pass
+                else:
+                    print("invalid input. you cannot enter one evidence more than once.")
+                    continue
+
+            # this makes sure both motive evidences and oppurtunity evidences are submitted
+            motive_proven = False
+            for i in selected_evidences_int:
+                if evidence_command_mapping_dict[i] in Submit.motive_evidences:
+                    motive_proven = True
+
+            # looks at the motive flag to decide whether to ask the user to refil the candidates or not
+            if motive_proven == True:
+                pass
+            else:
+                print('please pick at least 1 evidence that proves motive')
+                print('')
+                continue
 
             # this for block and the next if block work together to make sure the user cannot select evidences that dont exist in the case universe
             non_existent_clues = [] # this is a list of clues that the user selected which cannot be submitted as it does not exist in the case
@@ -222,7 +244,6 @@ class SolveSubmitUI:
                     print(f'\t-> {evidence_command_mapping_dict[i]}')
 
                 print('')
-
                 continue # if the user selects any non existent pieces of evidence, the entire response is invalidated and loop continues to ask for input again
 
             if len(selected_evidences_int) != num_possible_evidences:
@@ -324,6 +345,7 @@ class SolveSubmitUI:
             print('')
 
             user_choices_lies = input('what all lies did you catch the suspect saying, that\ncould incriminate them? enter the selection numbers separated by\ncommas. example: if you wanted to select motive, hair color and height type,\nyou would enter 1,2,3 (simply press enter if you found none) --> ')
+            user_choices_lies = ''.join(user_choices_lies.split())
             print('')
             lies_spotted_v1 = user_choices_lies.split(',') # this splits the user selections with the comma as the separator
 
