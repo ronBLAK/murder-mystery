@@ -216,8 +216,11 @@ class SolveSubmitUI:
             # this makes sure both motive evidences and oppurtunity evidences are submitted
             motive_proven = False
             for i in selected_evidences_int:
-                if evidence_command_mapping_dict[i] in Submit.motive_evidences:
-                    motive_proven = True
+                for j in Submit.motive_evidences:
+                    key = j.value
+
+                    if evidence_command_mapping_dict[i] == key:
+                        motive_proven = True
 
             # looks at the motive flag to decide whether to ask the user to refil the candidates or not
             if motive_proven == True:
