@@ -123,10 +123,7 @@ class SolveSubmitUI:
         print('3. BLOOD')
         print('4. HAIR')
         print('5. FOOTPRINTS')
-
         print('6. MOTIVE')
-
-        print('7. LIES')
 
     # this function shows the lies that they can spot in the case - shows all the case - wont show the user the components of this case only, but all that could be there
     def lie_commands():
@@ -169,13 +166,40 @@ class SolveSubmitUI:
 
         clues = clue_data['clues framework'] # gets the list of clues that exist in this case
 
+        print('--REQUIRED FIELDS ARE MARKED WITH AN ASTERISK (*)--')
+        print('')
+
+        # ------NAME OF ACCUSED------
+        accused = input('name of the accused culprit (*) --> ') # asks the user to input the name of the accused culprit
+        print('')
+
+
+        # ------EVIDENCE TO SUBMIT------
         # this runs till the user selects the required number of evidences to support their accusation - 3 for oppurtunity and 1 for motive
         while True:
             SolveSubmitUI.clue_commands() # prints the commands for clues for the user to select from
             print('')
 
+            num_possible_evidences = 0 # this will be used to determine how many pieces of evidences the user needs to submit
+
+            # this if block handles the number of evidence setting - WOULD NEED TO CHANGE THIS BLOCK IF MORE CLUES THAT CANT BE USED AS EVIDENCE ARE ADDED
+            # the intended motive evidence number is 2, bringing the ideal oppurtunity evidence to 3 and motive evidence count to 2, bringing the final max count to 5 - i would need to change the cap to 5, if i add another motive evidence that can be used
+            if len(clues) < 4:
+                if ClueStates.NOTES.value in clues:
+                    num_possible_evidences = len(clues) - 1 # it is -1 because notes is not considered an evidence - it is there so that the user can can attempt to find the culprit at the start, and get a nice headstart
+                else:
+                    num_possible_evidences = len(clues)
+            else:
+                num_possible_evidences = 4
+
+            # this if block is a extension of the previous one - if notes are the only clue, then the two evidences that do not come under clues are the pnly 2 possible, requiring the user to enter those 2 as evidences of submission
+            if num_possible_evidences == 0:
+                num_possible_evidences = 2
+
             # this is the input that the user gives to select the evidences they want to use to support their accusation
-            user_choices_clues = input("from the above list of evidences, please select 3 pieces of evidences that proves the suspect's oppurtunity to commit the crime, and 1 piece of evidence that proves the suspect's motive to commit the crime. Enter the number corresponding to the evidences you want to use, separated by commas. For example, if you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter '1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY 4 EVIDENCES.")
+            user_choices_clues = input(f"from the above list of evidences, please select 3 pieces of evidences\nthat proves the suspect's oppurtunity to commit the crime,\nand 1 piece of evidence that proves the suspect's motive to commit the crime.\nEnter the number corresponding to the evidences you want to use, separated by commas. For example,\nif you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter\n'1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY {num_possible_evidences} EVIDENCES.")
+            user_choices_clues = ''.join(user_choices_clues.split())
+            print('')
             selected_evidences_int_v1 = user_choices_clues.split(',') # splits the user input into a list of selected evidences
 
             # this checks if all are numbers between 1 and 6, and converts each element into integer types if valid
@@ -183,6 +207,7 @@ class SolveSubmitUI:
                 selected_evidences_int = [int(item) for item in selected_evidences_int_v1] # converts the list of strings to a list of integers
             else:
                 print('invalid input. try again and enter only numbers between 1 and 7, separated by commas.')
+                print('')
                 continue # if the user input is invalid, the loop continues to ask for input again
 
             # this for block and the next if block work together to make sure the user cannot select evidences that dont exist in the case universe
@@ -194,30 +219,36 @@ class SolveSubmitUI:
                         non_existent_clues.append(i)
                 # this will never go into the fallback as the command numbers are validated in the previous check
 
+            # this block will show the message for any clues selected that does not exist
             if len(non_existent_clues) != 0:
                 print(f'{len(non_existent_clues)} pieces of evidence you submitted cannot incriminate the suspect, as it cannot as it cannot link the suspect to the crime. they are: ')
 
                 for i in non_existent_clues:
                     print(f'\t-> {evidence_command_mapping_dict[i]}')
 
+                print('')
+
                 continue # if the user selects any non existent pieces of evidence, the entire response is invalidated and loop continues to ask for input again
 
-            if len(selected_evidences_int_v1) != 4:
+            if len(selected_evidences_int) != num_possible_evidences:
                 print('invalid input. please try again. you must select exactly 4 evidences')
+                print('')
                 continue # if the user input is invalid, the loop continues to ask for input again
             else:
                 break
 
-        print('--REQUIRED FIELDS ARE MARKED WITH AN ASTERISK (*)--')
-        print('')
 
-        # ------NAME OF ACCUSED------
-        accused = input('name of the accused culprit (*) --> ') # asks the user to input the name of the accused culprit
-
-        # ------EVIDENCE TO SUBMIT------
         # holds a serial number that will count the oppurtunity and motive evidences, separately. this means that no matter what order the user has selected the evidences, that order that the user selected is maintained, without having a default number for the selections, which goes mismatched if the user enters the selctions in a different order that in the commands list
         serial_num_opp = 0
         serial_num_mot = 0
+
+        # initializes the temporary variables used in th for loop, so that the dictionary entry right after does not fail
+        location_evidence = ''
+        fingerprint_id_evidence = ''
+        blood_type_evidence = ''
+        hair_color_evidence = ''
+        footprint_dimensions_evidence = ''
+        murder_motive_evidence = ''
 
         # this loop asks the user the information for the evidence that they have selected - asks the user for only the evidence they have selected to use, entered in the previous question when they entered the relevant numbers in csv format
         for evidence_command in selected_evidences_int:
@@ -258,6 +289,7 @@ class SolveSubmitUI:
             if i in variable_command_mapping_dict:
                 selected_evidences.append(variable_command_mapping_dict[i]) # appends the actual evidence to the list of selected evidences
 
+
         # ------ANY LIES SPOTTED------
         # this dictionary maps all possible lies in the system to a command (number)
         alibi_component_command_mapping_dict = {
@@ -279,21 +311,26 @@ class SolveSubmitUI:
         }
 
         while True:
+            print('')
             SolveSubmitUI.lie_commands() # prints the commands for the user to select from
             print('')
 
-            user_choices_lies = input('what all lies did you catch the suspect saying, that could incriminate them (simply press enter if you found none) -->')
+            user_choices_lies = input('what all lies did you catch the suspect saying, that\ncould incriminate them? enter the selection numbers separated by\ncommas. example: if you wanted to select motive, hair color and height type,\nyou would enter 1,2,3 (simply press enter if you found none) -->')
+            print('')
             lies_spotted_v1 = user_choices_lies.split(',') # this splits the user selections with the comma as the separator
 
             # this checks if all are numbers between 1 and 15, and converts each element into integer types if valid
             if all(choice.isdigit() and 1 <= int(choice) <= 6 for choice in lies_spotted_v1):
                 lies_spotted_int = [int(item) for item in lies_spotted_v1] # converts the list of strings to a list of integers
+            elif user_choices_lies == '':
+                lies_spotted_int = []
             else:
                 print('invalid input. try again and enter only numbers between 1 and 15, separated by commas.')
+                print('')
                 continue # if the user input is invalid, the loop continues to ask for input again
 
             # gets of the suspects alibi components list to act as the general list - because every single suspect has the same list, just in a dfferent order - and the general list usage here is just to check if the component that the user selected is in the case - if it is in one of suspects, then all suspects WILL have it. if not for one suspect, then no one will have it
-            general_alibi_components_list = list(alibi_data.values())[0]['alibi structure']
+            general_alibi_components_list = list(list(alibi_data.values())[1].values())
 
             # this for block and the next if block work together to make sure the user cannot select evidences that dont exist in the case universe
             non_existent_components = [] # this is a list of components that the user selected which cannot be submitted as it does not exist in the case
@@ -303,11 +340,15 @@ class SolveSubmitUI:
                     if alibi_component_command_mapping_dict[i] not in general_alibi_components_list:
                         non_existent_components.append(i)
 
-            if len(non_existent_clues) != 0:
-                print(f'{len(non_existent_clues)} lies that you supposedly spotted are not even talked about by any of the suspects!!')
+            # this block will show the message for any clues selected that does not exist
+            if len(non_existent_components) != 0:
+                print(f'{len(non_existent_components)} lies that you supposedly spotted are not even talked about by any of the suspects!!')
+                print('')
 
-                for i in non_existent_clues:
-                    print(f'\t-> {evidence_command_mapping_dict[i]}')
+                for i in non_existent_components:
+                    print(f'\t-> {alibi_component_command_mapping_dict[i]}')
+
+                print('')
 
                 continue # if the user selects any non existent pieces of evidence, the entire response is invalidated and loop continues to ask for input again
 
@@ -320,6 +361,8 @@ class SolveSubmitUI:
             lies_spotted.append(alibi_component_command_mapping_dict[i])
 
 
+        # ----TEST FOR IF THE RIGHT VALUES ARE RETURNED----
+        print(f'name: {accused} || selected evidences: {selected_evidences} || lies spotted: {lies_spotted}')
         return accused, selected_evidences, lies_spotted # this returns all the information that needs to be checked to see of the user solved the case as required - these values are whats passed into the submit check function of the submit class
 
 
