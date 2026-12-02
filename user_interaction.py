@@ -197,7 +197,7 @@ class SolveSubmitUI:
                 num_possible_evidences = 2
 
             # this is the input that the user gives to select the evidences they want to use to support their accusation
-            user_choices_clues = input(f"from the above list of evidences, please select 3 pieces of evidences\nthat proves the suspect's oppurtunity to commit the crime,\nand 1 piece of evidence that proves the suspect's motive to commit the crime.\nEnter the number corresponding to the evidences you want to use, separated by commas. For example,\nif you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter\n'1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY {num_possible_evidences} EVIDENCES.")
+            user_choices_clues = input(f"from the above list of evidences, please select 3 pieces of evidences\nthat proves the suspect's oppurtunity to commit the crime,\nand 1 piece of evidence that proves the suspect's motive to commit the crime.\nEnter the number corresponding to the evidences you want to use, separated by commas. For example,\nif you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter\n'1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY {num_possible_evidences} EVIDENCES -->")
             user_choices_clues = ''.join(user_choices_clues.split())
             print('')
             selected_evidences_int_v1 = user_choices_clues.split(',') # splits the user input into a list of selected evidences
@@ -231,7 +231,7 @@ class SolveSubmitUI:
                 continue # if the user selects any non existent pieces of evidence, the entire response is invalidated and loop continues to ask for input again
 
             if len(selected_evidences_int) != num_possible_evidences:
-                print('invalid input. please try again. you must select exactly 4 evidences')
+                print(f'invalid input. please try again. you must select exactly {num_possible_evidences} evidences')
                 print('')
                 continue # if the user input is invalid, the loop continues to ask for input again
             else:
@@ -256,21 +256,39 @@ class SolveSubmitUI:
                 case 1:
                     serial_num_opp += 1
                     location_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect location during crime (*) --> ')
+
+                    while location_evidence == '':
+                        location_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect location during crime (*) --> ')
                 case 2:
                     serial_num_opp += 1
                     fingerprint_id_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect fingerprint ID (*) --> ')
+
+                    while fingerprint_id_evidence == '':
+                        fingerprint_id_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect fingerprint ID (*) --> ')
                 case 3:
                     serial_num_opp += 1
                     blood_type_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect blood type (*) --> ')
+
+                    while blood_type_evidence == '':
+                        blood_type_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect blood type (*) --> ')
                 case 4:
                     serial_num_opp += 1
                     hair_color_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect hair color (*) --> ')
+
+                    while hair_color_evidence == '':
+                        hair_color_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect hair color (*) --> ')
                 case 5:
                     serial_num_opp += 1
                     footprint_dimensions_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect footprint dimensions (*) --> ')
+
+                    while footprint_dimensions_evidence == '':
+                        footprint_dimensions_evidence = input(f'OPPURTUNITY EVD {serial_num_opp}: suspect footprint dimensions (*) --> ')
                 case 6:
                     serial_num_mot += 1
                     murder_motive_evidence = input(f'MOTIVE EVD {serial_num_mot}: suspect murder motive (*) --> ')
+
+                    while murder_motive_evidence == '':
+                        murder_motive_evidence = input(f'MOTIVE EVD {serial_num_mot}: suspect murder motive (*) --> ')
 
         # this is the dictionary that maps out the command to the clue that the command controls
         variable_command_mapping_dict = {
