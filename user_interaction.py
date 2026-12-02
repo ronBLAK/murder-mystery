@@ -128,20 +128,15 @@ class SolveSubmitUI:
     # this function shows the lies that they can spot in the case - shows all the case - wont show the user the components of this case only, but all that could be there
     def lie_commands():
         print('1. MOTIVES')
-        print('2. HAIR COLOR')
-        print('3. HEIGHT TYPE')
-        print('4. BLOOD TYPE')
-        print('5. EYE COLOR')
-        print('5. ETHNICITY')
-        print('6. SKIN COLOR')
-        print('8. LOCATION BEFORE CRIME')
-        print('9. LOCATION DURING CRIME')
-        print('10. LOCATION AFTER CRIME')
-        print('11. TOP CLOTHES')
-        print('12. BOTTOM CLOTHES')
-        print('13. TOP CLOTHES COLOR')
-        print('14. BOTTOM CLOTHES COLOR')
-        print('15. RELATIONSHIP BETWEEN OTHER SUSPECTS')
+        print('2. RELATIONSHIP TO VICTIM')
+        print('3. BLOOD TYPE')
+        print('4. ETHNICITY')
+        print('5. LOCATION BEFORE CRIME')
+        print('6. LOCATION DURING CRIME')
+        print('7. LOCATION AFTER CRIME')
+        print('8. TOP CLOTHES')
+        print('9. BOTTOM CLOTHES')
+        print('10. RELATIONSHIP BETWEEN OTHER SUSPECTS')
 
     # this function defines the entire flow of the solve and submit ui - it is a loop that allows the user to submit their accusation with relevant required evidence, and check if they are correct or not
     def submit_ui():
@@ -197,7 +192,7 @@ class SolveSubmitUI:
                 num_possible_evidences = 2
 
             # this is the input that the user gives to select the evidences they want to use to support their accusation
-            user_choices_clues = input(f"from the above list of evidences, please select 3 pieces of evidences\nthat proves the suspect's oppurtunity to commit the crime,\nand 1 piece of evidence that proves the suspect's motive to commit the crime.\nEnter the number corresponding to the evidences you want to use, separated by commas. For example,\nif you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter\n'1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY {num_possible_evidences} EVIDENCES -->")
+            user_choices_clues = input(f"from the above list of evidences, please select 3 pieces of evidences\nthat proves the suspect's oppurtunity to commit the crime,\nand 1 piece of evidence that proves the suspect's motive to commit the crime.\nEnter the number corresponding to the evidences you want to use, separated by commas. For example,\nif you want to use LOCATION DURING CRIME, FINGERPRINTS, BLOOD, and MOTIVE, you would enter\n'1,2,3,6'. PLEASE NOTE THAT YOU MUST SELECT EXACTLY {num_possible_evidences} EVIDENCES --> ")
             user_choices_clues = ''.join(user_choices_clues.split())
             print('')
             selected_evidences_int_v1 = user_choices_clues.split(',') # splits the user input into a list of selected evidences
@@ -312,20 +307,15 @@ class SolveSubmitUI:
         # this dictionary maps all possible lies in the system to a command (number)
         alibi_component_command_mapping_dict = {
             1: 'suspect motives',
-            2: 'hair colors',
-            3: 'height types',
-            4: 'blood types',
-            5: 'eye colors',
-            6: 'ethnicity',
-            7: 'skin colors',
-            8: 'location before crime',
-            9: 'location during crime',
-            10: 'location after crime',
-            11: 'top clothing',
-            12: 'bottom clothing',
-            13: 'top colors',
-            14: 'bottom colors',
-            15: 'relationships between suspects'
+            2: 'suspect status',
+            3: 'blood types',
+            4: 'ethnicity',
+            5: 'location before crime',
+            6: 'location during crime',
+            7: 'location after crime',
+            8: 'top clothing',
+            9: 'bottom clothing',
+            10: 'relationships between suspects'
         }
 
         while True:
@@ -333,12 +323,12 @@ class SolveSubmitUI:
             SolveSubmitUI.lie_commands() # prints the commands for the user to select from
             print('')
 
-            user_choices_lies = input('what all lies did you catch the suspect saying, that\ncould incriminate them? enter the selection numbers separated by\ncommas. example: if you wanted to select motive, hair color and height type,\nyou would enter 1,2,3 (simply press enter if you found none) -->')
+            user_choices_lies = input('what all lies did you catch the suspect saying, that\ncould incriminate them? enter the selection numbers separated by\ncommas. example: if you wanted to select motive, hair color and height type,\nyou would enter 1,2,3 (simply press enter if you found none) --> ')
             print('')
             lies_spotted_v1 = user_choices_lies.split(',') # this splits the user selections with the comma as the separator
 
-            # this checks if all are numbers between 1 and 15, and converts each element into integer types if valid
-            if all(choice.isdigit() and 1 <= int(choice) <= 6 for choice in lies_spotted_v1):
+            # this checks if all are numbers between 1 and 10, and converts each element into integer types if valid
+            if all(choice.isdigit() and 1 <= int(choice) <= 10 for choice in lies_spotted_v1):
                 lies_spotted_int = [int(item) for item in lies_spotted_v1] # converts the list of strings to a list of integers
             elif user_choices_lies == '':
                 lies_spotted_int = []
