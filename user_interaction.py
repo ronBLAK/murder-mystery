@@ -211,7 +211,8 @@ class SolveSubmitUI:
                     pass
                 else:
                     print("invalid input. you cannot enter one evidence more than once.")
-                    continue
+                    break
+                continue
 
             # this makes sure both motive evidences and oppurtunity evidences are submitted
             motive_proven = False
@@ -372,6 +373,15 @@ class SolveSubmitUI:
                 if i in alibi_component_command_mapping_dict:
                     if alibi_component_command_mapping_dict[i] not in general_alibi_components_list:
                         non_existent_components.append(i)
+
+            # this checks that all commands are for different lies
+            for i in lies_spotted_int:
+                if lies_spotted_int.count(i) == 1:
+                    pass
+                else:
+                    print("invalid input. you cannot enter one lie more than once.")
+                    break
+                continue
 
             # this block will show the message for any clues selected that does not exist
             if len(non_existent_components) != 0:
