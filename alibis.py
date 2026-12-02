@@ -437,9 +437,9 @@ class Alibis:
                     else:
                         if current_component_enum == AlibiComponentStates.RELATIONSHIP_TO_VICTIM:
                             if alibi_component_value_file_mapping_dict[current_component_enum]['json load file'][current_component_key][i] == SuspectStates.DUMMY.value:
-                                suspects_final_alibi_component_values_dict[suspect].append(False)
-                            else:
                                 suspects_final_alibi_component_values_dict[suspect].append(True)
+                            else:
+                                suspects_final_alibi_component_values_dict[suspect].append(False)
                         elif current_component_enum == AlibiComponentStates.RELATIONSHIP_WITH_OTHER_SUSPECTS:
 
                             if alibi_component_value_file_mapping_dict[current_component_enum]['json load file']['relationships between suspects'][suspect][0] in relationship_with_other_suspect_list_copy:
