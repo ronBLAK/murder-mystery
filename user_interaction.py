@@ -363,7 +363,7 @@ class SolveSubmitUI:
                 continue # if the user input is invalid, the loop continues to ask for input again
 
             # gets of the suspects alibi components list to act as the general list - because every single suspect has the same list, just in a dfferent order - and the general list usage here is just to check if the component that the user selected is in the case - if it is in one of suspects, then all suspects WILL have it. if not for one suspect, then no one will have it
-            general_alibi_components_list = list(list(alibi_data.values())[1].values())
+            general_alibi_components_list = list(list(list(alibi_data.values())[0].values())[0].values())[1]
 
             # this for block and the next if block work together to make sure the user cannot select evidences that dont exist in the case universe
             non_existent_components = [] # this is a list of components that the user selected which cannot be submitted as it does not exist in the case
