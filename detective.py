@@ -10,9 +10,10 @@ class Detective:
         
         return "Detective " + formatted_name
     
-    def get_detective_info_as_dict(detective_name, cases_solved, cases_fumbled, success_rate, save = True):
+    def get_detective_info_as_dict(detective_name, experience_points, cases_solved, cases_fumbled, success_rate, save = True):
         detective_info = {
             'detective name': detective_name,
+            'experience points': experience_points,
             'cases solved': cases_solved,
             'cases fumbled': cases_fumbled,
             'success rate': success_rate
