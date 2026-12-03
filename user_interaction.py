@@ -188,7 +188,7 @@ class SolveSubmitUI:
                 num_possible_evidences = 4
 
             # this if block is a extension of the previous one - if notes are the only clue, then the two evidences that do not come under clues are the pnly 2 possible, requiring the user to enter those 2 as evidences of submission
-            if num_possible_evidences == 0:
+            if num_possible_evidences < 2:
                 num_possible_evidences = 2
 
             # this is the input that the user gives to select the evidences they want to use to support their accusation
