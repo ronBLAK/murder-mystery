@@ -33,7 +33,7 @@ class Submit:
         culprit_name = culprit_data['suspect names'] # gets the name of the culprit
 
         if name == culprit_name:
-            name_points += 15
+            name_points += 10
             return True, name_points
         
         return False, name_points
@@ -66,7 +66,7 @@ class Submit:
 
         # checks the final list for any incorrect evidence, and if none are found, evidence returns a final value of true, else false
         if False not in all_evidence_valid:
-            evidence_points += 15
+            evidence_points += 10
             return True, evidence_points
         
         return False, evidence_points
@@ -129,7 +129,7 @@ class Submit:
 
         if name_match and evidences_match:
             DetectiveAttributes.cases_solved += 1
-            DetectiveAttributes.expeience_points += (DetectiveAttributes.expeience_points * 0.3) + lie_points # updates the experience
+            DetectiveAttributes.expeience_points += (DetectiveAttributes.expeience_points * 0.2) + name_points + evidence_points + lie_points # adds 20% of the current points plus the points of the name, evidence and lies
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values
@@ -144,7 +144,7 @@ class Submit:
             print('CASE SOLVED !!!')
         else:
             DetectiveAttributes.cases_fumbled += 1 # updated cases fumbled
-            DetectiveAttributes.expeience_points -= DetectiveAttributes.expeience_points * 0.4 # takes 40% of their current career score out
+            DetectiveAttributes.expeience_points -= DetectiveAttributes.expeience_points * 0.3 # takes 30% of their current career score out
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values

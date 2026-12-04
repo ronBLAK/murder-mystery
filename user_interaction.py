@@ -181,14 +181,14 @@ class SolveSubmitUI:
             # the intended motive evidence number is 2, bringing the ideal oppurtunity evidence to 3 and motive evidence count to 2, bringing the final max count to 5 - i would need to change the cap to 5, if i add another motive evidence that can be used
             if len(clues) < 4:
                 if NoteStates.NOTES_NAME.value in clues or NoteStates.NOTES_NAME_ALGEBRA.value in clues or NoteStates.NOTES_NAME_FLIPPED.value in clues or NoteStates.NOTES_NAME_JUMBLED.value in clues or NoteStates.NOTES_NAME_OFFSET.value in clues:
-                    num_possible_evidences = len(clues) - 1 # it is -1 because notes is not considered an evidence - it is there so that the user can can attempt to find the culprit at the start, and get a nice headstart
+                    num_possible_evidences = len(clues) + 1 # it is -1 because notes is not considered an evidence - it is there so that the user can can attempt to find the culprit at the start, and get a nice headstart
                 else:
                     num_possible_evidences = len(clues)
             else:
                 num_possible_evidences = 4
 
-            # this if block is a extension of the previous one - if notes are the only clue, then the two evidences that do not come under clues are the pnly 2 possible, requiring the user to enter those 2 as evidences of submission
-            if num_possible_evidences < 2:
+            # this if block is a extension of the previous one - if there are no clues, then the two evidences that do not come under clues are the pnly 2 possible, requiring the user to enter those 2 as evidences of submission
+            if num_possible_evidences == 0:
                 num_possible_evidences = 2
 
             # this is the input that the user gives to select the evidences they want to use to support their accusation
