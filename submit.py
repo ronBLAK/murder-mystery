@@ -30,7 +30,7 @@ class Submit:
         with open(SAVE_DIRECTORY / 'culprit data.json', 'r') as file:
             culprit_data = json.load(file)
 
-        culprit_name = culprit_data['name'] # gets the name of the culprit
+        culprit_name = culprit_data['suspect names'] # gets the name of the culprit
 
         if name == culprit_name:
             name_points += 15
@@ -63,8 +63,6 @@ class Submit:
                     all_evidence_valid.append(True) # evidence being iterated over is correct
                 else:
                     all_evidence_valid.append(False) # evidence being iterated over is incorrect
-            else:
-                print('key mismatch')
 
         # checks the final list for any incorrect evidence, and if none are found, evidence returns a final value of true, else false
         if False not in all_evidence_valid:
