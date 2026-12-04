@@ -9,21 +9,21 @@ class ClueTypesStates(Enum):
     
 class ClueStates(Enum):
     # these are the types of biological evidences that the culprit can leave behind in the crime scene
-    HAIR = 'hair color'
-    BLOOD = 'blood type'
+    HAIR = 'hair colors'
+    BLOOD = 'blood types'
     
     # the types of clues that can be left behind by the killer - types of careless mistakes
     MURDER_WEAPON = 'murder weapon' # this is also not randomly generated (the presence of this clue IS random, but not the actual clue). it is the murder weapon that is generted in the case class
-    FINGERPRINTS = 'fingerprint ID'
+    FINGERPRINTS = 'fingerprint IDs'
     FOOTPRINTS = 'footprint dimensions'
     
     # clues that do not come under biological evidence or careless mistakes
     NOTES = 'notes'
     
 class MurderWeaponClueStates(Enum):
-    FINGERPRINTS = 'fingerprint ID'
-    BLOOD = 'blood type'
-    HAIR = 'hair color'
+    FINGERPRINTS = 'fingerprint IDs'
+    BLOOD = 'blood types'
+    HAIR = 'hair colors'
     
 class NoteStates(Enum):
     NOTES_NAME = 'notes name'

@@ -444,9 +444,11 @@ class MainUI:
             print('')
             print('Detective Profile:')
             print('')
-            print(f'Detective Name: {Detective.detective_name}')
-            print(f'Detective Fame: {DetectiveAttributes.fame}')
+            print(f'Detective Name        : {DetectiveAttributes.detective_name}')
+            print(f'Experience Points     : {DetectiveAttributes.expeience_points}')
             print(f'Number of Cases Solved: {DetectiveAttributes.cases_solved}')
+            print(f'Number of Cases Missed: {DetectiveAttributes.cases_fumbled}')
+            print(f'Success Rate (%)      : {DetectiveAttributes.success_rate}')
             print('')
             time.sleep(2)
             MainUI.commands()
@@ -474,8 +476,9 @@ class MainUI:
         elif user_choice == '5': # solve and submit
             print('you can submit who you think is the culprit, with the factual evidence in this menu')
 
-            SolveSubmitUI.submit_ui()
-
+            accused, evidences, lies = SolveSubmitUI.submit_ui()
+            print('')
+            Submit.check_answer(accused, evidences, lies)
             print('')
             time.sleep(2)
             MainUI.commands()

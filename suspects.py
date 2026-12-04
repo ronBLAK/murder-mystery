@@ -389,13 +389,13 @@ class SuspectIllusion:
         with open(SAVE_DIRECTORY / 'culprit data.json', 'r') as json_file:
             culprit_data = json.load(json_file)
             
-        culprit_name = culprit_data['name']
-        culprit_hair_color = culprit_data['hair color']
-        culprit_height_type = culprit_data['height type']
-        culprit_blood_type = culprit_data['blood type']
-        culprit_eye_color = culprit_data['eye color']
+        culprit_name = culprit_data['suspect names']
+        culprit_hair_color = culprit_data['hair colors']
+        culprit_height_type = culprit_data['height types']
+        culprit_blood_type = culprit_data['blood types']
+        culprit_eye_color = culprit_data['eye colors']
         culprit_ethnicity = culprit_data['ethnicity']
-        culprit_skin_color = culprit_data['skin color']
+        culprit_skin_color = culprit_data['skin colors']
         culprit_footprint_dimensions = culprit_data['footprint dimensions']
         culprit_location_during_crime = culprit_data['location during crime']
         

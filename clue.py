@@ -488,7 +488,7 @@ class Clues:
             # checks if the other clue framework in question is under the notes header in the other clues dict
             if other_clue_framework in CluesFramework.other_clues_dict[ClueStates.NOTES]:
                 # this generates the initial name encoding - given that the other clue in question is a note
-                encrypted_name, encrypted_name_as_string = other_clues_mapping_dict[NoteStates.NOTES_NAME](culprit_data['name'])
+                encrypted_name, encrypted_name_as_string = other_clues_mapping_dict[NoteStates.NOTES_NAME](culprit_data['suspect names'])
                 
                 # depending on the note that is present, the correct function to use is mapped with the other clues mapping dict
                 # appends the encrypted name into final other clues

@@ -5,24 +5,24 @@ from paths import SAVE_DIRECTORY
 class Culprit:
     def set_culprit_details(name, hair_color, height_type, blood_type, eye_color, ethnicity, skin_color, status, motive, fingerprint_id, footprint_dimensions, location_before_crime, location_during_crime, location_after_crime, top_clothing, bottom_clothing, top_color, bottom_color, relationships_between_suspects, save = True):
         culprit_details = {
-            'name': name,
-            'hair color': hair_color,
-            'height type': height_type,
-            'blood type': blood_type,
-            'eye color': eye_color,
+            'suspect names': name,
+            'hair colors': hair_color,
+            'height types': height_type,
+            'blood types': blood_type,
+            'eye colors': eye_color,
             'ethnicity': ethnicity,
-            'skin color': skin_color,
-            'motive': motive,
-            'status': status,
-            'fingerprint ID': fingerprint_id,
+            'skin colors': skin_color,
+            'suspect motives': motive,
+            'suspect status': status,
+            'fingerprint IDs': fingerprint_id,
             'footprint dimensions': footprint_dimensions,
             'location before crime': location_before_crime,
             'location during crime': location_during_crime,
             'location_after_crime': location_after_crime,
             'top clothing': top_clothing,
             'bottom clothing': bottom_clothing,
-            'top color': top_color,
-            'bottom color': bottom_color,
+            'top colors': top_color,
+            'bottom colors': bottom_color,
             'relationships between suspects': relationships_between_suspects
         }
         

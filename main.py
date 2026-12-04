@@ -1,5 +1,7 @@
 import time
 import os
+import json
+
 from paths import SAVE_DIRECTORY
 from user_interaction import MainUI
 from case import Case
@@ -12,10 +14,6 @@ from detective_attributes import DetectiveAttributes
 from victim import Victim
 from alibis import Alibis
 #import notebook
-
-# gets and stores all information of detective from save file for detective and assigns it to variables to be used in main.py
-fame = DetectiveAttributes.fame
-cases_solved = DetectiveAttributes.cases_solved
 
 # stores the names of different save files into variables
 case_data_file_path = SAVE_DIRECTORY / 'case data.json'
@@ -37,12 +35,28 @@ print('--- ONCE A NEW ACCOUNT HAS STARTED, THERE IS NO GOING BACK ---')
 
 # asks the user for their detective name
 detective_name = Detective.detective_name()
+DetectiveAttributes.detective_name = detective_name
 print('')
 
 # The main flow of the game based on whether the save files exist
 if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) and os.path.exists(detective_data_file_path) and os.path.exists(suspects_info_file_path) and os.path.exists(suspect_report_file_path) and os.path.exists(witness_data_file_path) and os.path.exists(witness_report_file_path) and os.path.exists(culprit_data_file_path) and os.path.exists(victim_data_file_path) and os.path.exists(clue_data_file_path) and os.path.exists(alibi_data_file_path):
     if detective_name == Detective.read_detective_info():
-        print(f'Hello {detective_name}. Let\'s pick up your case right where you left it off.')
+        # retrieves all the saved detective data to show, if the user wants to see the detetcive metrics of the existing account
+        with open(detective_data_file_path, 'r') as json_file:
+            detective_data = json.load(json_file)
+
+        detective_experience = detective_data['experience points']
+        detective_cases_solved = detective_data['cases solved']
+        detective_cases_fumbled = detective_data['cases fumbled']
+        detective_success_rate = detective_data['success rate']
+
+        # load the saved data into the respective variables
+        DetectiveAttributes.expeience_points = detective_experience
+        DetectiveAttributes.cases_solved = detective_cases_solved
+        DetectiveAttributes.cases_fumbled = detective_cases_fumbled
+        DetectiveAttributes.success_rate = detective_success_rate
+
+        print(f'Hello {DetectiveAttributes.detective_name}. Let\'s pick up your case right where you left it off.')
         print('')
         print(Case.read_case_file())
         print('')
@@ -66,13 +80,16 @@ if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) a
                 MainUI.user_menu_interaction(user_menu_choice)
                 print('')
     else:
-        fame = 0
-        cases_solved = 0
+        DetectiveAttributes.detective_name = detective_name
+        DetectiveAttributes.experience_points = 0
+        DetectiveAttributes.cases_solved = 0
+        DetectiveAttributes.cases_fumbled = 0
+        DetectiveAttributes.success_rate = 0
 
-        Detective.get_detective_info_as_dict(detective_name, fame, cases_solved)
+        Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.experience_points, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
         print('')
 
-        print(f'Hello {detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\nve got. You have a new case waiting for you\nthat has been transferred from\nthe police dept.')
+        print(f'Hello {DetectiveAttributes.detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\nve got. You have a new case waiting for you\nthat has been transferred from\nthe police dept.')
         print('')
 
         # Generates random case, and random case file according to information from the case
@@ -122,13 +139,16 @@ if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) a
                 MainUI.user_menu_interaction(user_menu_choice)
                 print('')
 else:
-    fame = 0
-    cases_solved = 0
+    DetectiveAttributes.detective_name = detective_name
+    DetectiveAttributes.experience_points = 0
+    DetectiveAttributes.cases_solved = 0
+    DetectiveAttributes.cases_fumbled = 0
+    DetectiveAttributes.success_rate = 0
 
-    Detective.get_detective_info_as_dict(detective_name, fame, cases_solved)
+    Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.experience_points, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
     print('')
 
-    print(f'Hello {detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\'ve got. You have a new case waiting for you.')
+    print(f'Hello {DetectiveAttributes.detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\'ve got. You have a new case waiting for you.')
     print('')
 
     Case.generate_case_and_case_file_random() # Generates random case, and random case file according to information from the case
