@@ -36,7 +36,7 @@ class Main:
                             case 'y':
                                 MainUI.user_menu_interaction(user_menu_choice)
                                 Main.generate_new_universe()
-                                MainUI.commands
+                                MainUI.commands()
                             case _:
                                 MainUI.commands()
                                 continue
