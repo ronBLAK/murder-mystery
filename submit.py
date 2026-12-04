@@ -129,13 +129,13 @@ class Submit:
 
         if name_match and evidences_match:
             DetectiveAttributes.cases_solved += 1
-            DetectiveAttributes.expeience_points += (DetectiveAttributes.expeience_points * 0.2) + name_points + evidence_points + lie_points # adds 20% of the current points plus the points of the name, evidence and lies
+            DetectiveAttributes.career_score += (DetectiveAttributes.career_score * 0.2) + name_points + evidence_points + lie_points # adds 20% of the current points plus the points of the name, evidence and lies
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values
             Detective.get_detective_info_as_dict(
                 DetectiveAttributes.detective_name, 
-                DetectiveAttributes.expeience_points, 
+                DetectiveAttributes.career_score, 
                 DetectiveAttributes.cases_solved, 
                 DetectiveAttributes.cases_fumbled, 
                 DetectiveAttributes.success_rate
@@ -144,13 +144,13 @@ class Submit:
             print('CASE SOLVED !!!')
         else:
             DetectiveAttributes.cases_fumbled += 1 # updated cases fumbled
-            DetectiveAttributes.expeience_points -= DetectiveAttributes.expeience_points * 0.3 # takes 30% of their current career score out
+            DetectiveAttributes.career_score -= DetectiveAttributes.career_score * 0.3 # takes 30% of their current career score out
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values
             Detective.get_detective_info_as_dict(
                 DetectiveAttributes.detective_name, 
-                DetectiveAttributes.expeience_points, 
+                DetectiveAttributes.career_score, 
                 DetectiveAttributes.cases_solved, 
                 DetectiveAttributes.cases_fumbled, 
                 DetectiveAttributes.success_rate

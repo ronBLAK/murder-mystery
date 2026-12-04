@@ -50,13 +50,13 @@ if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) a
         with open(detective_data_file_path, 'r') as json_file:
             detective_data = json.load(json_file)
 
-        detective_experience = detective_data['experience points']
+        detective_career_score = detective_data['career score']
         detective_cases_solved = detective_data['cases solved']
         detective_cases_fumbled = detective_data['cases fumbled']
         detective_success_rate = detective_data['success rate']
 
         # load the saved data into the respective variables
-        DetectiveAttributes.expeience_points = detective_experience
+        DetectiveAttributes.career_score = detective_career_score
         DetectiveAttributes.cases_solved = detective_cases_solved
         DetectiveAttributes.cases_fumbled = detective_cases_fumbled
         DetectiveAttributes.success_rate = detective_success_rate
@@ -76,12 +76,12 @@ if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) a
         Main.main_loop()
     else:
         DetectiveAttributes.detective_name = detective_name
-        DetectiveAttributes.experience_points = 0
+        DetectiveAttributes.career_score = 0
         DetectiveAttributes.cases_solved = 0
         DetectiveAttributes.cases_fumbled = 0
         DetectiveAttributes.success_rate = 0
 
-        Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.experience_points, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
+        Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.career_score, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
         print('')
 
         print(f'Hello {DetectiveAttributes.detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\nve got. You have a new case waiting for you\nthat has been transferred from\nthe police dept.')
@@ -108,12 +108,12 @@ if os.path.exists(case_file_file_path) and os.path.exists(case_data_file_path) a
         Main.main_loop()
 else:
     DetectiveAttributes.detective_name = detective_name
-    DetectiveAttributes.experience_points = 0
+    DetectiveAttributes.career_score = 0
     DetectiveAttributes.cases_solved = 0
     DetectiveAttributes.cases_fumbled = 0
     DetectiveAttributes.success_rate = 0
 
-    Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.experience_points, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
+    Detective.get_detective_info_as_dict(DetectiveAttributes.detective_name, DetectiveAttributes.career_score, DetectiveAttributes.cases_solved, DetectiveAttributes.cases_fumbled, DetectiveAttributes.success_rate)
     print('')
 
     print(f'Hello {DetectiveAttributes.detective_name}. I am Trevor, your in-charge. You seem new to this\nfield. Let\'s see what you\'ve got. You have a new case waiting for you.')

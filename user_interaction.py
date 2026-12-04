@@ -443,7 +443,7 @@ class MainUI:
                 print('Detective Profile:')
                 print('')
                 print(f'Detective Name        : {DetectiveAttributes.detective_name}')
-                print(f'Experience Points     : {DetectiveAttributes.expeience_points}')
+                print(f'Career Score          : {DetectiveAttributes.career_score}')
                 print(f'Number of Cases Solved: {DetectiveAttributes.cases_solved}')
                 print(f'Number of Cases Missed: {DetectiveAttributes.cases_fumbled}')
                 print(f'Success Rate (%)      : {DetectiveAttributes.success_rate}')
