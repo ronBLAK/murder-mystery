@@ -403,9 +403,6 @@ class SolveSubmitUI:
         for i in lies_spotted_int:
             lies_spotted.append(alibi_component_command_mapping_dict[i])
 
-
-        # ----TEST FOR IF THE RIGHT VALUES ARE RETURNED----
-        print(f'name: {accused} || selected evidences: {selected_evidences} || lies spotted: {lies_spotted}')
         return accused, selected_evidences, lies_spotted # this returns all the information that needs to be checked to see of the user solved the case as required - these values are whats passed into the submit check function of the submit class
 
 
@@ -425,110 +422,97 @@ class MainUI:
         print('')
         print('0. exit')
         print('1. view detective profile')
-        print('2. open your notebook')
-        print('3. view case file')
-        print('4. search for clues at the crime scene')
-        print('5. open solve and submit menu')
-        print('6. view suspect information')
-        print('7. view witness list for crime')
-        print('8. view suspect alibis')
+        print('2. open solve and submit menu')
+        print('3. open your notebook')
+        print('4. view case file')
+        print('5. view suspect information')
+        print('6. view suspect alibis')
+        print('7. search for clues at the crime scene')
+        print('8. view witness list for crime')
         print('')
         
     # defines all actions available to detective in investigator menu, and their criteria - this version handles user input when the data is being generated - i.e. for the first time a case is loaded - this is the function that loads the values for the case
     def user_menu_interaction(user_choice):
-        if user_choice == '0': # exit
-            print('')
-            print('--- Detective information and current case successfully saved---')
-            print('--- Please remember the name of your detective account to revisit the case---')
-        elif user_choice == '1': # view detective profile
-            print('')
-            print('Detective Profile:')
-            print('')
-            print(f'Detective Name        : {DetectiveAttributes.detective_name}')
-            print(f'Experience Points     : {DetectiveAttributes.expeience_points}')
-            print(f'Number of Cases Solved: {DetectiveAttributes.cases_solved}')
-            print(f'Number of Cases Missed: {DetectiveAttributes.cases_fumbled}')
-            print(f'Success Rate (%)      : {DetectiveAttributes.success_rate}')
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '2': # open notebook
-            print('this feature is still in development - please use a pen and paper')
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '3': # view case file
-            print('you can review the case file for the case in this menu')
-            print('')
-            print('')
-            print(Case.read_case_file())
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '4': # clue search
-            print('you can search for clues in the crime scene in this menu')
-            print('')
-            print('')
-            CluesUI.clue_ui_loop()
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '5': # solve and submit
-            print('you can submit who you think is the culprit, with the factual evidence in this menu')
-
-            accused, evidences, lies = SolveSubmitUI.submit_ui()
-            print('')
-            Submit.check_answer(accused, evidences, lies)
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '6': # view suspect information
-            print('You can view all the suspects profiles here')
-            print('')
-            print('')
-            
-            suspects_report = Suspects.read_suspect_report()
-            
-            for suspect in suspects_report:
-                print(suspect)
+        match user_choice:
+            case '0': # exit
                 print('')
-            
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '7':
-            print('You can view information about all the witnesses here')
-            print('')
-            print('')
-            
-            witnesses_report = Witnesses.read_witness_file()
-                
-            if witnesses_report != 'there are no witnesses to this case':
-                for witness in witnesses_report:
-                    print(witness)
+                print('--- Detective information and current case successfully saved---')
+                print('--- Please remember the name of your detective account to revisit the case---')
+            case '1': # view detective profile
+                print('')
+                print('Detective Profile:')
+                print('')
+                print(f'Detective Name        : {DetectiveAttributes.detective_name}')
+                print(f'Experience Points     : {DetectiveAttributes.expeience_points}')
+                print(f'Number of Cases Solved: {DetectiveAttributes.cases_solved}')
+                print(f'Number of Cases Missed: {DetectiveAttributes.cases_fumbled}')
+                print(f'Success Rate (%)      : {DetectiveAttributes.success_rate}')
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case '2': # submit your conclusion
+                print('')
+                accused, evidences, lies = SolveSubmitUI.submit_ui()
+                print('')
+                Submit.check_answer(accused, evidences, lies)
+                print('')
+            case '3': # open your notebook
+                print('this feature is still in development - please use a pen and paper')
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case '4': # open case file
+                print('')
+                print('')
+                print(Case.read_case_file())
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case '5': # view suspect profiles
+                print('')
+                print('')
+                suspects_report = Suspects.read_suspect_report()
+    
+                for suspect in suspects_report:
+                    print(suspect)
                     print('')
-            else:
-                print('there are no witnesses to this case')
-            
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        elif user_choice == '8':
-            print("You can view all the suspects' alibis here")
-            print('')
-            print('')
-
-            suspect_alibis = Alibis.read_alibis()
-
-            for alibi in suspect_alibis:
-                print(alibi)
                 print('')
-
-            print('')
-            time.sleep(2)
-            MainUI.commands()
-        else:
-            print('invalid input. please try again..')
-            print('')
-            time.sleep(2)
-            MainUI.commands()
+                time.sleep(2)
+                MainUI.commands()
+            case '6': # view suspect alibis
+                print('')
+                print('')
+                suspect_alibis = Alibis.read_alibis()
+    
+                for alibi in suspect_alibis:
+                    print(alibi)
+                    print('')
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case '7': # search for clues in the crime scene
+                print('')
+                print('')
+                CluesUI.clue_ui_loop()
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case '8': # view the witness information
+                print('')
+                print('')
+                witnesses_report = Witnesses.read_witness_file()
+                    
+                if witnesses_report != 'there are no witnesses to this case':
+                    for witness in witnesses_report:
+                        print(witness)
+                        print('')
+                else:
+                    print(witnesses_report)
+                print('')
+                time.sleep(2)
+                MainUI.commands()
+            case _:
+                print('invalid input. please try again..')
+                print('')
+                time.sleep(2)
+                MainUI.commands()

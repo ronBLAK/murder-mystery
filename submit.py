@@ -127,10 +127,9 @@ class Submit:
         evidences_match, evidence_points = Submit.check_evidences(evidences)
         lie_points = Submit.calculate_lies(name.capitalize(), lies)
 
-        DetectiveAttributes.expeience_points += (name_points + evidence_points + lie_points) # updates the experience
-
         if name_match and evidences_match:
             DetectiveAttributes.cases_solved += 1
+            DetectiveAttributes.expeience_points += (DetectiveAttributes.expeience_points * 0.3) + lie_points # updates the experience
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values
@@ -143,10 +142,9 @@ class Submit:
             )
 
             print('CASE SOLVED !!!')
-
-            return True
         else:
             DetectiveAttributes.cases_fumbled += 1 # updated cases fumbled
+            DetectiveAttributes.expeience_points -= DetectiveAttributes.expeience_points * 0.4 # takes 40% of their current career score out
             DetectiveAttributes.success_rate = (DetectiveAttributes.cases_solved / (DetectiveAttributes.cases_fumbled + DetectiveAttributes.cases_solved)) * 100
 
             # saves the updated values
@@ -159,5 +157,3 @@ class Submit:
             )
 
             print('CASE FUMBLED !!!')
-
-            return False
